@@ -3,7 +3,7 @@
 "NonDiscreteMessage": "NDSSR",
 "NonDiscrete":[ ],
 "Squawks": [
-   { "code": "0020", "message": "RESQU", "color": "#00ff00" },
+   { "code": "0020", "message": "RESCU", "color": "#00ff00" },
    { "code": "0021", "message": "FOTO", "color": "#00ff00" },
    { "code": "0023", "message": "BPO", "color": "#00ff00" },
    { "code": "0025", "message": "PJE", "color": "#00ff00" },
@@ -32,7 +32,7 @@
    { "code": "4441", "message": "E", "color": "#00ff00" },
    { "code": "4442", "message": "E", "color": "#00ff00" },
    { "code": "4443", "message": "E", "color": "#00ff00" },
-   { "code": "4444", "message": "CHRIS", "color": "#00ff00" },
+   { "code": "4444", "message": "CHX", "color": "#00ff00" },
    { "code": "4445", "message": "PIPE", "color": "#00ff00" },
    { "code": "4446", "message": "A66", "color": "#00ff00" },
    { "code": "4447", "message": "TWR", "color": "#00ff00" },
