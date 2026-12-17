@@ -3,7 +3,7 @@
 "NonDiscreteMessage": "NDSSR",
 "NonDiscrete": [ ],
 "Squawks": [
-   { "code": "0020", "message": "RESCUE", "color": "#96960a" },
+   { "code": "0020", "message": "RESCU", "color": "#96960a" },
    { "code": "0021", "message": "VFFO", "color": "#96960a" },
    { "code": "0023", "message": "BPO", "color": "#96960a" },
    { "code": "0024", "message": "TFFN", "color": "#96960a" },
