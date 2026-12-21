@@ -13,17 +13,25 @@ LAYER:2
 // K1
 COLOR:RESTRICTIONS_AB
 STYLE:SOLID:4
-{{ data.eddk_info['Restriction_Line']['K1'] | render_line }}
+{{ data.eddk_info['Restriction_Line']['K1'] | render_line -}}
+STYLE:SOLID:1
+{{ data.eddk_info['Restriction_Poly']['K1'] | render_area('OTHER:REGION:/') -}}
+TEXTALIGN:CB
+{{ data.eddk_info['RestrictionLabel']['K1'] | render_text('Max wingspan 22m') }}
 
 // K2
-COLOR:RESTRICTIONS_C
 STYLE:SOLID:4
-{{ data.eddk_info['Restriction_Line']['K2'] | render_line }}
+COLOR:RESTRICTIONS_D
+{{ data.eddk_info['Restriction_Line']['K2_a'] | render_line -}}
+COLOR:RESTRICTIONS_C
+{{ data.eddk_info['Restriction_Line']['K2_b'] | render_line }}
 
 // K3
-COLOR:RESTRICTIONS_C
 STYLE:SOLID:4
-{{ data.eddk_info['Restriction_Line']['K3'] | render_line }}
+COLOR:RESTRICTIONS_D
+{{ data.eddk_info['Restriction_Line']['K3_a'] | render_line -}}
+COLOR:RESTRICTIONS_C
+{{ data.eddk_info['Restriction_Line']['K3_b'] | render_line }}
 
 // C
 COLOR:RESTRICTIONS_C
@@ -64,10 +72,10 @@ COLOR:LAYOUT_TAXILINE_ORANGE
 // B (Bridge)
 COLOR:RESTRICTIONS_D
 STYLE:SOLID:4
-{{ data.eddk_info['Restriction_Line']['B_1'] | render_line -}}
+{{ data.eddk_info['Restriction_Line']['B'] | render_line -}}
 TEXTALIGN:RC
-{{ data.eddk_info['RestrictionLabel']['B_1'] | render_text('Max code D') -}}
-{{ data.eddk_info['RestrictionLabel']['B_1'] | render_text('Max 200t', offset=(0,12)) }}
+{{ data.eddk_info['RestrictionLabel']['B'] | render_text('Max code D') -}}
+{{ data.eddk_info['RestrictionLabel']['B'] | render_text('Max 200t', offset=(0,12)) }}
 
 // M/N Yellow Line
 COLOR:RESTRICTIONS_E
@@ -83,22 +91,22 @@ COLOR:RESTRICTIONS_E
 STYLE:SOLID:4
 {{ data.eddk_info['Restriction_Line']['B_L'] | render_line }}
 
-// B (Abeam Apron U and 2)
+// P
 COLOR:RESTRICTIONS_E
 STYLE:SOLID:4
-{{ data.eddk_info['Restriction_Line']['B_2'] | render_line }}
+{{ data.eddk_info['Restriction_Line']['P'] | render_line }}
 
-// T and D (Abeam Aprons)
+// T and D
 COLOR:RESTRICTIONS_E
 STYLE:SOLID:4
 {{ data.eddk_info['Restriction_Line']['T_D'] | render_line }}
 
-// D
+// R
 COLOR:RESTRICTIONS_F
 STYLE:SOLID:4
-{{ data.eddk_info['Restriction_Line']['D'] | render_line -}}
+{{ data.eddk_info['Restriction_Line']['R'] | render_line -}}
 TEXTALIGN:RC
-{{ data.eddk_info['RestrictionLabel']['D'] | render_text('Max B748') -}}
+{{ data.eddk_info['RestrictionLabel']['R'] | render_text('Max B748') -}}
 
 // Apron U
 COLOR:RESTRICTIONS_C

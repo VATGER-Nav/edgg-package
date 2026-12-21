@@ -1,7 +1,7 @@
 // ===========================< Taxilanes >==========================
 
 {%- set tolerance = 0.000005 %}
-{%- set apron_v = [
+{%- set lsa = [
     'GL_APV_[LSAA]_22',
     'GL_APV_[LSAB]_22',
     'GL_APV_[LSAC]_22',
@@ -10,75 +10,10 @@
     'GL_APV_[LSAE]_22',
     'GL_APV_[LSAE]_23',
     'GL_APV_[LSAE]_24',
-    'GL_APV_[V10-101]',
-    'GL_APV_[V10-102]',
-    'GL_APV_[V10-103]',
-    'GL_APV_[V10-104]',
-    'GL_APV_[V10-105]',
-    'GL_APV_[V10-106]',
-    'GL_APV_[V10-107]',
-    'GL_APV_[V30-101]',
-    'GL_APV_[V30-102]',
-    'GL_APV_[V30-103]',
-    'GL_APV_[V30-104]',
-    'GL_APV_[V30-105]',
-    'GL_APV_[V50-101]',
-    'GL_APV_[V50-102]',
-    'GL_APV_[V50-103]',
-    'GL_APV_[V50-104]',
-    'GL_APV_[V50-105]',
-    'GL_APV_[V50-106]',
-    'GL_APV_[V50-107]',
-    'GL_APV_[V50-108]',
-    'GL_APV_[V50-109]',
-    'GL_APV_[V50-110]',
-    'GL_APV_[V50-111]',
     'GL_TWYT_31',
     'GL_TWYT_32',
     'GL_TWYT_33',
     'GL_TWYT_42',
-] %}
-{%- set orangelanes = [
-    'GL_APD_[34-26]_',
-    'GL_APD_[D34-25]_',
-    'GL_APD_[D34-27]_',
-    'GL_APD_[D34-28]_',
-    'GL_APD_[D34-29]_',
-    'GL_APD_[D34-30]_',
-    'GL_APD_[D34-31]_',
-    'GL_APD_[D34-32]_',
-    'GL_APD_[D34-33]_',
-    'GL_APD_[D34-34]_',
-    'GL_APD_[D34-35]_',
-    'GL_APD_[D34-36]_',
-    'GL_APD_[D34-56]_',
-    'GL_TWYM_1',
-    'GL_TWYM_2',
-    'GL_TWYM_3',
-    'GL_TWYM_11',
-] %}
-{%- set bluelanes = [
-    'GL_APD_[D34-13]_',
-    'GL_APD_[D34-14]_',
-    'GL_APD_[D34-15]_',
-    'GL_APD_[D34-16]_',
-    'GL_APD_[D34-17]_',
-    'GL_APD_[D34-18]_',
-    'GL_APD_[D34-19]_',
-    'GL_APD_[D34-20]_',
-    'GL_APD_[D34-21]_',
-    'GL_APD_[D34-22]_',
-    'GL_APD_[D34-23]_',
-    'GL_APD_[D34-24]_',
-    'GL_TWYM_9',
-    'GL_TWYM_10',
-    'GL_TWYM_12',
-    'GL_TWYM_13',
-    'GL_TWYM_14',
-    'GL_TWYM_15',
-    'GL_TWYM_16',
-    'GL_TWYM_17',
-    'GL_TWYM_19',
 ] %}
 
 MAP:Taxilanes
@@ -91,28 +26,31 @@ ACTIVE:1
 COLOR:LAYOUT_TAXILINE_YELLOW
 {% for feat in data.eddk_aixm['GuidanceLine']
     | feat_where('type', 'APRON', 'TWY')
-    | feat_exclude('designator', *(apron_v + orangelanes + bluelanes))
+    | feat_exclude('designator', *lsa)
+    if not feat.properties.designator.startswith('GL_TWYMB') and
+    not feat.properties.designator.startswith('GL_TLNMB') and
+    not feat.properties.designator.startswith('GL_TWYMO') and
+    not feat.properties.designator.startswith('GL_TLNMO')
 %}
 {{ feat | feat_simplify(tolerance) | render_line(feat.properties.designator) }}
 {% endfor %}
 
-// - - - - - - - - - - - - Custom Markings - - - - - - - - - - - - -
-
-// AIP has incomplete data due to construction site.
-// Lines were recreated from previous AIRAC.
-
-{{ data.eddk_layout['Marking_Line'] | feat_where('type', 'APRON') | render_line }}
-
 // - - - - - - - - - - - - - Blue Lanes - - - - - - - - - - - - - - -
 
 COLOR:LAYOUT_TAXILINE_BLUE
-{% for feat in data.eddk_aixm['GuidanceLine'] | feat_where('designator', *bluelanes) %}
+{% for feat in data.eddk_aixm['GuidanceLine']
+    if feat.properties.designator.startswith('GL_TWYMB') or
+    feat.properties.designator.startswith('GL_TLNMB')
+%}
 {{ feat | feat_simplify(tolerance) | render_line(feat.properties.designator) }}
 {% endfor %}
 
 // - - - - - - - - - - - - - Orange Lanes - - - - - - - - - - - - - -
 
 COLOR:LAYOUT_TAXILINE_ORANGE
-{% for feat in data.eddk_aixm['GuidanceLine'] | feat_where('designator', *orangelanes) %}
+{% for feat in data.eddk_aixm['GuidanceLine']
+    if feat.properties.designator.startswith('GL_TWYMO') or
+    feat.properties.designator.startswith('GL_TLNMO')
+%}
 {{ feat | feat_simplify(tolerance) | render_line(feat.properties.designator) }}
 {% endfor %}

@@ -1,3 +1,5 @@
+{%- set tolerance = 0.000005 %}
+
 // =====================< Runway Snow Removal >======================
 
 MAP:Snow 23L/05R
@@ -46,22 +48,6 @@ STYLE:SOLID:2
 
 // - - - - - - - - - - - - - - Markings - - - - - - - - - - - - - - -
 
-{%- set tolerance = 0.000005 %}
-
-{#- Get all the designators for deicing taxilanes #}
-{%- set taxilanes = ['TLL3_2', 'TLL3_3'] %}
-
-{%- for desig in range(53, 64) %}
-    {%- set _ = taxilanes.append('TLT_'+desig|string) %}
-{%- endfor %}
-
-{%- for feat in data.eddl_aixm['GuidanceLine']
-    if feat.properties.designator.startswith('DEICI_O_') or
-    feat.properties.designator.startswith('AE_DEICI_A380_')
-%}
-    {%- set _ = taxilanes.append(feat.properties.designator) %}
-{%- endfor %}
-
 COLOR:LAYOUT_TAXILINE_WHITE
 STYLE:SOLID:1
 {{ data.eddl_info['DeicingMarking_Poly']['DP1E'] | render_area('OTHER:REGION') -}}
@@ -71,11 +57,21 @@ STYLE:SOLID:1
 {{ data.eddl_info['DeicingMarking_Poly']['V11B'] | render_area('OTHER:REGION') }}
 
 STYLE:SOLID:2
-{{ data.eddl_aixm['GuidanceLine'] 
-    | feat_where('designator', *taxilanes)
+{{ data.eddl_aixm['GuidanceLine']
+    | feat_where('designator', 'DEICI_AE_PAD1')
     | feat_join | feat_simplify(tolerance) | render_line
 -}}
-{{ data.eddl_info['DeicingMarking_Line']['DP1E'] | render_line }}
+
+{% for feat in data.eddl_aixm['GuidanceLine']
+    if feat.properties.designator.startswith('DEICI_O_')
+%}
+{{- feat | feat_join | feat_simplify(tolerance) | render_line -}}
+{% endfor %}
+
+{{- data.eddl_aixm['GuidanceLine']
+    | feat_where('designator', 'AE_DEICI_A380_1', 'AE_DEICI_A380_2')
+    | feat_join | feat_simplify(tolerance) | render_line
+}}
 
 // - - - - - - - - - - - - - - Labels - - - - - - - - - - - - - - - -
 
@@ -150,10 +146,11 @@ STYLE:SOLID:1
 {{ data.eddl_info['DeicingMarking_Poly']['DP4W'] | render_area('OTHER:REGION') }}
 
 STYLE:SOLID:2
-{{ data.eddl_info['DeicingMarking_Line']['DP1W'] | render_line -}}
-{{ data.eddl_info['DeicingMarking_Line']['DP2W'] | render_line -}}
-{{ data.eddl_info['DeicingMarking_Line']['DP3W'] | render_line -}}
-{{ data.eddl_info['DeicingMarking_Line']['DP4W'] | render_line }}
+{% for feat in data.eddl_aixm['GuidanceLine']
+    if feat.properties.designator.startswith('DEICI_AW_PAD')
+%}
+{{- feat | feat_join | feat_simplify(tolerance) | render_line -}}
+{% endfor %}
 
 // - - - - - - - - - - - - - - Labels - - - - - - - - - - - - - - - -
 

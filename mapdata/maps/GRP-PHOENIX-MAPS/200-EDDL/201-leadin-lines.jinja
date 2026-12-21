@@ -30,7 +30,18 @@ COLOR:LAYOUT_TAXILINE_YELLOW
 
 // - - - - - - - - - - - - - - - Apron B - - - - - - - - - - - - - - 
 
-{% for stand in ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08', 'B09', 'B10', 'B11'] %}
+{% for stand in ['B01', 'B02', 'B03', 'B04', 'B05'] %}
+{{ leadin_grouped[stand] | feat_join | feat_simplify(tolerance) | render_line(stand) }}
+{% endfor %}
+
+{% for stand in ['B06', 'B07', 'B08'] %}
+// {{stand}}
+{{ data.eddl_aixm['GuidanceLine'] | feat_where('designator', 'MA_'+stand+'_1')
+    | feat_join | feat_simplify(tolerance) | render_line -}}
+{{ leadin_grouped[stand] | feat_join | feat_simplify(tolerance) | render_line }}
+{% endfor %}
+
+{% for stand in ['B09', 'B10', 'B11'] %}
 {{ leadin_grouped[stand] | feat_join | feat_simplify(tolerance) | render_line(stand) }}
 {% endfor %}
 
@@ -66,23 +77,24 @@ COLOR:LAYOUT_TAXILINE_YELLOW
 
 // - - - - - - - - - - - - Remote Stands West - - - - - - - - - - - -
 
-{% for stand in ['V61', 'V61A'] %}
+{% for stand in ['V61', 'V61A', 'V62'] %}
 // {{stand}}
-{{ leadin_grouped[stand]
-    | feat_exclude('designator', 'AW_'+stand+'_N', 'AW_'+stand+'_S')
-    | feat_join | feat_simplify(tolerance) | render_line
--}}
-{{ data.eddl_layout['Marking_Line'] | feat_where('designator', stand) | render_line }}
+{{ data.eddl_aixm['GuidanceLine']
+    | feat_where('designator', 'AW_'+stand+'_1', 'AW_'+stand+'_2')
+    | feat_join | feat_simplify(tolerance) | render_line }}
 {% endfor %}
 
-{% for stand in ['V62', 'V63'] %}
-{{ leadin_grouped[stand] | feat_join | feat_simplify(tolerance) | render_line(stand) }}
-{% endfor %}
+// V63
+{{ data.eddl_aixm['GuidanceLine'] | feat_where('designator', 'AW_V63_1', 'AW_V63_2', 'AW_V63_3') | feat_join | feat_simplify(tolerance) | render_line }}
 
 // V70
 {{ data.eddl_aixm['GuidanceLine'] | feat_where('designator', 'AW_V70_1', 'AW_V70_2') | feat_join | feat_simplify(tolerance) | render_line }}
 
-{% for stand in ['V71', 'V72', 'V72A', 'V73', 'V74', 'V75'] %}
+{% for stand in ['V71', 'V72', 'V72A'] %}
+{{ leadin_grouped[stand] | feat_join | feat_simplify(tolerance) | render_line(stand) }}
+{% endfor %}
+
+{% for stand in ['V73', 'V74', 'V75'] %}
 // {{stand}}
 {{ leadin_grouped[stand]
     | feat_exclude('designator', 'AW_'+stand+'_N', 'AW_'+stand+'_S')

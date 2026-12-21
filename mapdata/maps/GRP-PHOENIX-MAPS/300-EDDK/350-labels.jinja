@@ -26,10 +26,7 @@ LAYER:6
 ZOOM:400
 FONTSIZE:=:10
 COLOR:LAYOUT_LABEL_YELLOW
-{{ data.eddk_info['TaxiwayLabel'] | feat_where('zoomlevel', 400)
-    | feat_exclude('designator', 'K1') | render_text(prop='text')
--}}
-{{ data.eddk_info['TaxiwayLabel']['K1'] | render_text(prop='text', align='RC') }}
+{{ data.eddk_info['TaxiwayLabel'] | feat_where('zoomlevel', 400) | render_text(prop='text') }}
 
 // =========================< Stand Labels >=========================
 
@@ -44,24 +41,11 @@ FONTSIZE:=:9
 COLOR:LAYOUT_LABEL_YELLOW
 {{ data.eddk_info['StandLabel'] | feat_where('zoomlevel', 500) | render_text(prop='designator') }}
 
-{{ data.eddk_info['AreaLabel']['apron_v_1x1'] | render_text(prop='text') -}}
-{{ data.eddk_info['AreaLabel']['apron_v_2x1'] | render_text(prop='text') -}}
-COLOR:LAYOUT_HOLDINGPOINT
-{{ data.eddk_info['AreaLabel']['apron_v_3x0'] | render_text(prop='text') -}}
-{{ data.eddk_info['AreaLabel']['apron_v_4x0'] | render_text(prop='text') -}}
-{{ data.eddk_info['AreaLabel']['apron_v_5x0'] | render_text(prop='text') }}
-
 ZOOM:1500
-COLOR:LAYOUT_LABEL_YELLOW
 {{ data.eddk_info['StandLabel'] | feat_where('zoomlevel', 1500) | render_text(prop='designator') }}
 
 ZOOM:2500
-{{ data.eddk_info['StandLabel'] | feat_where('zoomlevel', 2500)
-    | feat_exclude('colour', 'ORANGE') | render_text(prop='designator')
-}}
-
-COLOR:LAYOUT_HOLDINGPOINT
-{{ data.eddk_info['StandLabel'] | feat_where('colour', 'ORANGE') | render_text(prop='designator') }}
+{{ data.eddk_info['StandLabel'] | feat_where('zoomlevel', 2500) | render_text(prop='designator') }}
 
 // =========================< Area Labels >==========================
 
@@ -74,10 +58,10 @@ ACTIVE:1
 ZOOM:400
 FONTSIZE:=:10
 COLOR:LAYOUT_LABEL_STAND
-{{ data.eddk_info['AreaLabel']['apron_u'] | render_text('Maintenance', offset=(0,-10)) -}}
-{{ data.eddk_info['AreaLabel']['apron_v_3x0'] | render_text('GAT', offset=(0,-15)) -}}
-{{ data.eddk_info['AreaLabel']['bmi'] | render_text(prop='text') -}}
-{{ data.eddk_info['AreaLabel']['apron_2'] | render_text('Bundeswehr', offset=(0,-10)) -}}
+{{ data.eddk_info['AreaLabel']
+    | feat_where('designator', 'bmi', 'bundeswehr', 'ga', 'maintenance')
+    | render_text(prop='text')
+-}}
 {{ data.eddk_info['AreaLabel']['apron_z'] | render_text('Bundeswehr', offset=(0,-10)) }}
 
 // =========================< Apron Labels >=========================
@@ -90,11 +74,9 @@ ZOOM:400
 FONTSIZE:=:10
 COLOR:LAYOUT_LABEL_STAND
 {{ data.eddk_info['AreaLabel']
-    | feat_exclude('designator', 'apron_v_1x1', 'apron_v_2x1', 'apron_v_3x0', 'apron_v_4x0', 'apron_v_5x0', 'bmi')
+    | feat_exclude('designator', 'bmi', 'bundeswehr', 'ga', 'maintenance')
     | render_text(prop='text')
 -}}
-{{ data.eddk_info['AreaLabel']['apron_v_3x0'] | render_text('           /Apron V', offset=(0,-15)) }}
-
 
 // =======================< Building Labels >========================
 
