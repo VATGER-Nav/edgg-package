@@ -1,8 +1,8 @@
-// ##################################################################
-//                        EDDK - Koeln/Bonn
-// ##################################################################
+// ==================================================================
+//                          EDDK - KOELN/BONN
+// ==================================================================
 
-// last change: 30.09.2024
+{%- set stands = data.grp['EDDK_Stand'] %}
 
 GROUP:EDDK_A:BCS:DHK:MSR:SWT:TMT
 GROUP:EDDK_B:AEE:AUA:EWG:RUK:RYR
@@ -16,17 +16,9 @@ GROUP:EDDK_W:SRR:RGN
 GROUP:EDDK_V:BCS:CGF:SAR:SRN:SWT:TAY:RGN
 GROUP:EDDK_M:GAF:CAF:USAF:MMF:RCH:SAM:NATO:DUKE:HAF:RRR:IAM
 
-// ------------------------------------------------------------------
+// ===================< Passenger Terminal Area >====================
 
-// BMI Heli
-STAND:EDDK:BMI
-COORD:N050.52.23.626:E007.07.22.102
-COORD:N050.52.20.234:E007.07.20.306
-COORD:N050.52.23.944:E007.07.14.395
-COORD:N050.52.25.186:E007.07.16.563
-USE:HI
-CALLSIGN:CHX
-AREA
+// - - - - - - - - - - - - - - Apron A - - - - - - - - - - - - - - - 
 
 // A01
 STAND:EDDK:A01
@@ -54,10 +46,7 @@ NOTATYP:A346
 
 // A05
 STAND:EDDK:A05
-COORD:N050.52.32.297:E007.07.12.304
-COORD:N050.52.32.818:E007.07.15.433
-COORD:N050.52.32.054:E007.07.15.735
-COORD:N050.52.31.580:E007.07.12.555
+{{ stands['A05'] | render_coords }}
 USE:AC
 CODE:E:E
 HEADING:250:20
@@ -66,10 +55,7 @@ NOTATYP:A346
 
 // A07
 STAND:EDDK:A07
-COORD:N050.52.33.465:E007.07.08.695
-COORD:N050.52.33.986:E007.07.11.824
-COORD:N050.52.33.222:E007.07.12.126
-COORD:N050.52.32.748:E007.07.08.946
+{{ stands['A07'] | render_coords }}
 USE:AC
 CODE:E:E
 HEADING:250:20
@@ -208,10 +194,7 @@ PRIORITY:+1
 
 // A22
 STAND:EDDK:A22
-COORD:N050.52.34.078:E007.07.13.131
-COORD:N050.52.34.572:E007.07.11.644
-COORD:N050.52.32.583:E007.07.09.969
-COORD:N050.52.32.077:E007.07.11.497
+{{ stands['A22'] | render_coords }}
 USE:C
 CODE:C
 BLOCKS:A21,A23,A07
@@ -232,10 +215,7 @@ MANUAL
 
 // A24
 STAND:EDDK:A24
-COORD:N050.52.35.009:E007.07.11.453
-COORD:N050.52.35.470:E007.07.10.035
-COORD:N050.52.33.171:E007.07.08.261
-COORD:N050.52.32.722:E007.07.09.537
+{{ stands['A24'] | render_coords }}
 USE:C
 CODE:C
 HEADING:205:10
@@ -329,6 +309,8 @@ CODE:C
 HEADING:150:20
 BLOCKS:A34
 MANUAL
+
+// - - - - - - - - - - - - - - Apron B - - - - - - - - - - - - - - - 
 
 // B10
 STAND:EDDK:B10
@@ -552,6 +534,8 @@ ENGINETYPE:J
 BLOCKS:B29
 PRIORITY:+2
 
+// - - - - - - - - - - - - - - Apron C - - - - - - - - - - - - - - - 
+
 // C1
 STAND:EDDK:C1:N050.52.45.829:E007.07.22.758:20
 USE:A
@@ -651,6 +635,8 @@ SCHENGEN
 CALLSIGN:GROUP_EDDK_D
 CODE:C
 PRIORITY:+2
+
+// - - - - - - - - - - - - - - Apron D - - - - - - - - - - - - - - - 
 
 // D10
 STAND:EDDK:D10
@@ -962,161 +948,9 @@ STAND:EDDK:D64:N050.52.55.332:E007.07.22.843:020
 USE:AC
 CODE:C
 
-// ------------------------------------------------------------------------
-//                               EDDK GAT / Apron V
-// ------------------------------------------------------------------------
+// =====================< Cargo Terminal Area >======================
 
-// V14
-STAND:EDDK:V14:N050.52.19.900:E007.07.25.000:15
-USE:BPH
-CODE:B
-
-// V13/V131
-STAND:EDDK:V13:N050.52.20.600:E007.07.26.100:15
-USE:BPH
-CODE:B
-
-// V12/V121
-STAND:EDDK:V12:N050.52.21.200:E007.07.27.400:15
-USE:BPH
-CODE:B
-
-// V11/V111
-STAND:EDDK:V11:N050.52.22.000:E007.07.28.400:15
-USE:BPH
-CODE:B
-
-// V10/V101
-STAND:EDDK:V10:N050.52.22.600:E007.07.29.500:15
-USE:BPH
-CODE:B
-
-// V23/V231
-STAND:EDDK:V23:N050.52.18.900:E007.07.26.500:15
-USE:C
-CALLSIGN:GROUP_EDDK_V
-CODE:C
-PRIORITY:+3
-COPY
-USE:BCP
-PRIORITY:+2
-
-// V22/V221
-STAND:EDDK:V22:N050.52.19.700:E007.07.28.100:15
-USE:C
-CALLSIGN:GROUP_EDDK_V
-CODE:C
-PRIORITY:+3
-COPY
-USE:BCP
-PRIORITY:+2
-
-// V21/V211
-STAND:EDDK:V21:N050.52.20.600:E007.07.29.600:15
-USE:C
-CALLSIGN:GROUP_EDDK_V
-CODE:C
-PRIORITY:+3
-COPY
-USE:BCP
-PRIORITY:+2
-
-// V20
-STAND:EDDK:V20:N050.52.21.500:E007.07.31.000:15
-USE:C
-CALLSIGN:GROUP_EDDK_V
-CODE:C
-PRIORITY:+3
-COPY
-USE:BCP
-PRIORITY:+2
-
-// V33/V330
-STAND:EDDK:V33:N050.52.16.900:E007.07.29.700:15
-USE:C
-CODE:B
-ENGINETYPE:T
-PRIORITY:+2
-
-// V32/V320
-STAND:EDDK:V32:N050.52.17.800:E007.07.31.300:15
-USE:C
-CODE:B
-ENGINETYPE:T
-PRIORITY:+2
-
-// V31/V310
-STAND:EDDK:V31:N050.52.18.600:E007.07.32.700:15
-USE:C
-CODE:B
-ENGINETYPE:T
-PRIORITY:+2
-
-// V30
-STAND:EDDK:V30:N050.52.19.300:E007.07.34.600:15
-USE:C
-CODE:B
-ENGINETYPE:T
-PRIORITY:+2
-
-// V44/V440
-STAND:EDDK:V44:N050.52.15.300:E007.07.32.000:15
-USE:C
-CODE:B
-ENGINETYPE:T
-PRIORITY:+2
-
-// V43/V430
-STAND:EDDK:V43:N050.52.16.200:E007.07.33.500:15
-USE:C
-CODE:B
-ENGINETYPE:T
-PRIORITY:+2
-
-// V42/V421/V411/V41
-STAND:EDDK:V42:N050.52.17.000:E007.07.35.000:15
-USE:C
-CODE:B
-BLOCKS:V40
-ENGINETYPE:T
-PRIORITY:+2
-
-// V40/V401
-STAND:EDDK:V40:N050.52.17.600:E007.07.36.300:15
-USE:C
-CODE:B
-BLOCKS:V42
-ENGINETYPE:T
-PRIORITY:+2
-
-// V56/V55/V550
-STAND:EDDK:V56:N050.52.13.400:E007.07.35.000:15
-USE:BP
-CODE:B
-
-// V530/V54/V53
-STAND:EDDK:V53:N050.52.14.200:E007.07.36.300:15
-USE:BP
-CODE:B
-
-// V510/V52/V51
-STAND:EDDK:V51:N050.52.15.100:E007.07.37.700:15
-USE:BP
-CODE:B
-
-// V50
-STAND:EDDK:V50:N050.52.15.400:E007.07.39.100:15
-USE:BP
-CODE:B
-
-// V59
-STAND:EDDK:V59:N050.52.12.500:E007.07.36.100:15
-USE:BP
-CODE:B
-
-// ------------------------------------------------------------------------
-//                               EDDK Cargo Area
-// ------------------------------------------------------------------------
+// - - - - - - - - - - - - - - Apron E - - - - - - - - - - - - - - - 
 
 // E09
 STAND:EDDK:E09
@@ -1494,6 +1328,8 @@ ENGINETYPE:J
 BLOCKS:E45
 PRIORITY:+3
 
+// - - - - - - - - - - - - - - Apron F - - - - - - - - - - - - - - - 
+
 // F17 (Not available at some sceneries)
 STAND:EDDK:F17:N050.52.14.154:E007.08.06.524:30
 USE:C
@@ -1627,6 +1463,8 @@ CODE:C
 ENGINETYPE:J
 PRIORITY:+3
 
+// - - - - - - - - - - - - - - Apron W - - - - - - - - - - - - - - - 
+
 // W10
 STAND:EDDK:W10:N050.52.09.636:E007.07.43.046:30
 USE:C
@@ -1718,19 +1556,294 @@ CODE:D
 CALLSIGN:GROUP_EDDK_W
 PRIORITY:+3
 
-// ------------------------------------------------------------------------
-//                               EDDK Military Apron
-// ------------------------------------------------------------------------
+// ====================< General Aviation Area >=====================
 
-// APRON U
+// BMI Heli (Apron V)
+STAND:EDDK:BMI
+{{ stands['BMI_1'] | render_coords }}
+USE:HI
+CALLSIGN:CHX
+AREA
+
+// BMI Heli (West of TWY B)
+STAND:EDDK:BMI
+{{ stands['BMI_2'] | render_coords }}
+MANUAL
+AREA
+
+// V10/V101
+STAND:EDDK:V10
+{{ stands['V10_V101'] | render_coords }}
+USE:BPH
+WINGSPAN:22
+PRIORITY:+3
+
+// V11/V111
+STAND:EDDK:V11
+{{ stands['V11_V111'] | render_coords }}
+USE:BPH
+WINGSPAN:22
+PRIORITY:+3
+
+// V13 (NEW)
+STAND:EDDK:V13
+{{ stands['V13'] | render_coords }}
+USE:BPH
+WINGSPAN:22
+MANUAL
+
+// V20
+STAND:EDDK:V20
+{{ stands['V20'] | render_coords }}
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V21
+STAND:EDDK:V21
+{{ stands['V21'] | render_coords }}
+BLOCKS:V210,V220
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B:C
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V210 (NEW)
+STAND:EDDK:V210
+{{ stands['V210'] | render_coords }}
+BLOCKS:V21
+USE:BCP
+CODE:B
+MANUAL
+
+// V22
+STAND:EDDK:V22
+{{ stands['V22'] | render_coords }}
+BLOCKS:V220,V230
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B:C
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V220 (NEW)
+STAND:EDDK:V220
+{{ stands['V220'] | render_coords }}
+BLOCKS:V21,V22
+USE:BCP
+CODE:B
+MANUAL
+
+// V23
+STAND:EDDK:V23
+{{ stands['V23'] | render_coords }}
+USE:C
+CALLSIGN:GROUP_EDDK_V
+WINGSPAN:24:42
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V230 (NEW)
+STAND:EDDK:V230
+{{ stands['V230'] | render_coords }}
+BLOCKS:V22
+USE:BCP
+CODE:B
+MANUAL
+
+// V310 (NEW)
+STAND:EDDK:V310
+{{ stands['V310'] | render_coords }}
+USE:BCP
+CODE:B
+MANUAL
+
+// V320 (NEW)
+STAND:EDDK:V320
+{{ stands['V320'] | render_coords }}
+BLOCKS:V310
+USE:BCP
+CODE:B
+MANUAL
+
+// V330 (NEW)
+STAND:EDDK:V330
+{{ stands['V330'] | render_coords }}
+BLOCKS:V310,V320
+USE:BCP
+CODE:B
+MANUAL
+
+// V340 (NEW)
+STAND:EDDK:V340
+{{ stands['V340'] | render_coords }}
+BLOCKS:V310,V320,V330
+USE:BCP
+CODE:B
+MANUAL
+
+// V40
+STAND:EDDK:V40
+{{ stands['V40'] | render_coords }}
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V41
+STAND:EDDK:V41
+{{ stands['V41'] | render_coords }}
+BLOCKS:V410,V420
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B:C
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V410 (NEW)
+STAND:EDDK:V410
+{{ stands['V410'] | render_coords }}
+BLOCKS:V41
+USE:BCP
+CODE:B
+MANUAL
+
+// V42
+STAND:EDDK:V42
+{{ stands['V42'] | render_coords }}
+BLOCKS:V420,V430
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B:C
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V420 (NEW)
+STAND:EDDK:V420
+{{ stands['V420'] | render_coords }}
+BLOCKS:V41,V42
+USE:BCP
+CODE:B
+MANUAL
+
+// V43
+STAND:EDDK:V43
+{{ stands['V43'] | render_coords }}
+USE:C
+CALLSIGN:GROUP_EDDK_V
+WINGSPAN:24:42
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V430 (NEW)
+STAND:EDDK:V430
+{{ stands['V430'] | render_coords }}
+BLOCKS:V42
+USE:BCP
+CODE:B
+MANUAL
+
+// V50
+STAND:EDDK:V50
+{{ stands['V50'] | render_coords }}
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V51
+STAND:EDDK:V51
+{{ stands['V51'] | render_coords }}
+BLOCKS:V510,V520
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B:C
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V510 (NEW)
+STAND:EDDK:V510
+{{ stands['V510'] | render_coords }}
+BLOCKS:V51
+USE:BCP
+CODE:B
+MANUAL
+
+// V52
+STAND:EDDK:V52
+{{ stands['V52'] | render_coords }}
+BLOCKS:V520,V530
+USE:C
+CALLSIGN:GROUP_EDDK_V
+CODE:B:C
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V520 (NEW)
+STAND:EDDK:V520
+{{ stands['V520'] | render_coords }}
+BLOCKS:V51,V52
+USE:BCP
+CODE:B
+MANUAL
+
+// V53
+STAND:EDDK:V53
+{{ stands['V53'] | render_coords }}
+USE:C
+CALLSIGN:GROUP_EDDK_V
+WINGSPAN:24:42
+PRIORITY:+3
+COPY
+USE:BCP
+PRIORITY:+2
+
+// V530 (NEW)
+STAND:EDDK:V530
+{{ stands['V530'] | render_coords }}
+BLOCKS:V52
+USE:BCP
+CODE:B
+MANUAL
+
+// ========================< Military Area >=========================
+
+// - - - - - - - - - - - - - - Apron U - - - - - - - - - - - - - - - 
+
+// Apron U
 STAND:EDDK:APN U
-COORD:N050.52.07.727:E007.07.07.275
-COORD:N050.52.08.723:E007.07.13.136
-COORD:N050.52.03.950:E007.07.15.157
-COORD:N050.52.02.946:E007.07.09.170
-COORD:N050.52.07.727:E007.07.07.275
+{{ stands['APN_U'] | render_coords }}
 AREA
 MANUAL
+
+// - - - - - - - - - - - - - - Apron 2 - - - - - - - - - - - - - - - 
 
 // BW7
 STAND:EDDK:BW7:N050.52.00.926:E007.07.10.219:30
@@ -1781,7 +1894,9 @@ USE:MT
 CALLSIGN:GROUP_EDDK_M
 CODE:E
 
-// APRON Z
+// - - - - - - - - - - - - - - Apron Z - - - - - - - - - - - - - - - 
+
+// Apron Z
 STAND:EDDK:APN Z
 COORD:N050.51.32.054:E007.07.25.017
 COORD:N050.51.31.804:E007.07.44.652
