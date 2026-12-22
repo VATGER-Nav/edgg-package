@@ -41,4 +41,28 @@
 		fls="[ATFCM MSG] OFF-BLOCK TIME EXPIRED - {CALLSIGN} ({EOBT} - {TOBT}). Please update your off-block time."
         slot="[ATFCM MSG] SLOT ALLOCATION - {CALLSIGN} ({EOBT} - {TOBT}) CTOT:{CTOT} REGUL:{REGUL}. Please monitor for updates."
 	/>
+	<recalculateOnTobtUpdate mode="false" />
+	<runwayPressure minutes="-1" />
+	<vSidRequests mode="true" />
 </CDM>
+
+<StartupFrequencies>
+  <Airport icao="EDDF">
+    <Frequency value="121.855" />
+    <Frequency value="121.955" />
+    <Frequency value="121.755" />
+	<Frequency value="121.655" />
+    <Frequency value="121.905" />
+	<Frequency value="121.985" />
+  </Airport>
+  <Airport icao="EDDS">
+    <Frequency value="118.605" />
+  </Airport>
+  <Airport icao="EDDK">
+    <Frequency value="121.730" />
+  </Airport>
+  <Airport icao="EDDL">
+    <Frequency value="121.605" />
+	<Frequency value="121.680" />
+  </Airport>
+</StartupFrequencies>
